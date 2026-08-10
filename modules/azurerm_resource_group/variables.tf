@@ -4,3 +4,7 @@ variable "resource_group" {
     location = string
   }))
 }
+
+variable "common_tags" {
+  type = map(string)
+} 
