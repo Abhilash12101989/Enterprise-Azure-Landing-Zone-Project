@@ -15,10 +15,6 @@ variable "rg_name" {
   type = map(string)
 }
 
-variable "rg_id" {
-  type = map(string)
-}
-
 variable "rg_location" {
   type = map(string)
 }

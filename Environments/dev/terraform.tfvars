@@ -16,3 +16,95 @@ resource_group = {
     location = "centralindia"
   }
 }
+
+virtual_network = {
+  "vnet1" = {
+    name          = "vnet-dev-networking-001"
+    rg_key        = "rg2"
+    address_space = ["10.0.0.0/16"]
+  }
+}
+
+subnet = {
+  "subnet1" = {
+    name             = "ApplicationGatewaySubnet"
+    vnet_key         = "vnet1"
+    rg_key           = "rg2"
+    address_prefixes = ["10.0.0.0/24"]
+  }
+  "subnet2" = {
+    name             = "FrontendSubnet"
+    vnet_key         = "vnet1"
+    rg_key           = "rg2"
+    address_prefixes = ["10.0.1.0/24"]
+  }
+  "subnet3" = {
+    name             = "BackendSubnet"
+    vnet_key         = "vnet1"
+    rg_key           = "rg2"
+    address_prefixes = ["10.0.2.0/24"]
+  }
+  "subnet4" = {
+    name             = "DatabaseSubnet"
+    vnet_key         = "vnet1"
+    rg_key           = "rg2"
+    address_prefixes = ["10.0.3.0/24"]
+  }
+    "subnet5" = {
+    name             = "AzureBastionSubnet"
+    vnet_key         = "vnet1"
+    rg_key           = "rg2"
+    address_prefixes = ["10.0.4.0/24"]
+  }
+}
+
+nsg = {
+  "nsg1" = {
+    name   = "nsg-appgw"
+    rg_key = "rg2"
+  }
+  "nsg2" = {
+    name   = "nsg-frontend"
+    rg_key = "rg2"
+  }
+  "nsg3" = {
+    name   = "nsg-backend"
+    rg_key = "rg2"
+  }
+  "nsg4" = {
+    name   = "nsg-database"
+    rg_key = "rg2"
+  }
+  "nsg5" = {
+    name   = "nsg-bastion"
+    rg_key = "rg2"
+  }
+}
+
+nsg_association = {
+  appgw = {
+    subnet_key = "subnet1"
+    nsg_key    = "nsg1"
+  }
+
+  frontend = {
+    subnet_key = "subnet2"
+    nsg_key    = "nsg2"
+  }
+
+  backend = {
+    subnet_key = "subnet3"
+    nsg_key    = "nsg3"
+  }
+
+  database = {
+    subnet_key = "subnet4"
+    nsg_key    = "nsg4"
+  }
+
+  bastion = {
+    subnet_key = "subnet5"
+    nsg_key    = "nsg5"
+  }
+}
+
