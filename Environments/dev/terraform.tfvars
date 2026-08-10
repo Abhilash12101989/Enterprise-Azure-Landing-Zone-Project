@@ -50,7 +50,7 @@ subnet = {
     rg_key           = "rg2"
     address_prefixes = ["10.0.3.0/24"]
   }
-    "subnet5" = {
+  "subnet5" = {
     name             = "AzureBastionSubnet"
     vnet_key         = "vnet1"
     rg_key           = "rg2"
@@ -102,9 +102,45 @@ nsg_association = {
     nsg_key    = "nsg4"
   }
 
-  bastion = {
-    subnet_key = "subnet5"
-    nsg_key    = "nsg5"
+  # bastion = {
+  #   subnet_key = "subnet5"
+  #   nsg_key    = "nsg5"
+  # }
+}
+
+pip = {
+  "pip1" = {
+    name   = "pip-nat-dev-001"
+    rg_key = "rg2"
+  }
+
+  pip2 = {
+    name   = "pip-appgw-dev-001"
+    rg_key = "rg2"
   }
 }
 
+nat = {
+  nat1 = {
+    name   = "nat-dev-001"
+    rg_key = "rg2"
+  }
+}
+
+pip_nat_assoc = {
+  "assoc1" = {
+    nat_key = "nat1"
+    pip_key = "pip1"
+  }
+}
+
+subnet_nat_assoc = {
+  "assoc1" = {
+    subnet_key = "subnet2"
+    nat_key    = "nat1"
+  }
+   "assoc2" = {
+    subnet_key = "subnet3"
+    nat_key    = "nat1"
+  }
+}

@@ -35,3 +35,32 @@ variable "nsg_association" {
     nsg_key    = string
   }))
 }
+
+variable "pip" {
+  type = map(object({
+    name   = string
+    rg_key = string
+  }))
+}
+
+variable "nat" {
+  type = map(object({
+    name   = string
+    rg_key = string
+  }))
+}
+
+variable "pip_nat_assoc" {
+  type = map(object({
+    nat_key = string
+    pip_key = string
+  }))
+}
+
+variable "subnet_nat_assoc" {
+  type = map(object({
+    subnet_key = string
+    nat_key = string
+  }))
+}
+

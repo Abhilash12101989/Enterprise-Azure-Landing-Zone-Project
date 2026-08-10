@@ -21,16 +21,46 @@ module "subnet" {
 }
 
 module "nsg" {
-  source = "../../modules/azurerm_nsg"
-  nsg = var.nsg
+  source      = "../../modules/azurerm_nsg"
+  nsg         = var.nsg
   rg_location = module.resource_group.rg_location
-  rg_name = module.resource_group.rg_name
+  rg_name     = module.resource_group.rg_name
   common_tags = local.dev_tags
 }
 
 module "nsg_association" {
-  source = "../../modules/azurerm_nsg_association"
-  subnet_id = module.subnet.subnet_id
+  source          = "../../modules/azurerm_nsg_association"
+  subnet_id       = module.subnet.subnet_id
   nsg_association = var.nsg_association
-  nsg_id = module.nsg.nsg_id
+  nsg_id          = module.nsg.nsg_id
+}
+
+module "pip" {
+  source      = "../../modules/azurerm_public_ip"
+  pip         = var.pip
+  rg_location = module.resource_group.rg_location
+  rg_name     = module.resource_group.rg_name
+  common_tags = local.dev_tags
+}
+
+module "nat" {
+  source      = "../../modules/azurerm_nat_gateway"
+  nat = var.nat
+  rg_location = module.resource_group.rg_location
+  rg_name     = module.resource_group.rg_name
+  common_tags = local.dev_tags
+}
+
+module "pip_nat_assoc" {
+source = "../../modules/azurerm_nat_gateway_public_ip_association"
+pip_nat_assoc = var.pip_nat_assoc
+nat_id = module.nat.nat_id
+pip_id = module.pip.pip_id
+}
+
+module "subnet_nat_assoc" {
+  source = "../../modules/azurerm_subnet_nat_gateway_association"
+  subnet_nat_assoc = var.subnet_nat_assoc
+  subnet_id = module.subnet.subnet_id
+  nat_id = module.nat.nat_id
 }
