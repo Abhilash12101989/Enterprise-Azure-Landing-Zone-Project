@@ -13,7 +13,7 @@ module "vnet" {
 }
 
 module "subnet" {
-  source      = "../../modules/azurerm_subnets"
+  source      = "../../modules/azurerm_subnet"
   subnet      = var.subnet
   rg_name     = module.resource_group.rg_name
   vnet_name   = module.vnet.vnet_name
