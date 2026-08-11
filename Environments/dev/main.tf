@@ -64,3 +64,21 @@ module "subnet_nat_assoc" {
   subnet_id = module.subnet.subnet_id
   nat_id = module.nat.nat_id
 }
+
+module "nic" {
+  source = "../../modules/azurerm_nic"
+  nic = var.nic
+  rg_location = module.resource_group.rg_location
+  rg_name = module.resource_group.rg_name
+  subnet_id = module.subnet.subnet_id
+  common_tags = local.dev_tags
+}
+
+module "vm" {
+  source = "../../modules/azurerm_vm"
+  vm = var.vm
+  rg_location = module.resource_group.rg_location
+  rg_name = module.resource_group.rg_name
+  nic_id = module.nic.nic_id
+  common_tags = local.dev_tags
+}

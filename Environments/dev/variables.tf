@@ -64,3 +64,22 @@ variable "subnet_nat_assoc" {
   }))
 }
 
+variable "nic" {
+  type = map(object({
+    name                       = string
+    rg_key                     = string
+    subnet_key                 = string
+    private_ip_address_allocation = string
+  }))
+}
+
+variable "vm" {
+  type = map(object({
+    name = string
+    rg_key = string
+    nic_key = string
+    size = string
+    admin_username = string
+    public_key_path = string
+  }))
+}

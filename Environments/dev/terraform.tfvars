@@ -144,3 +144,65 @@ subnet_nat_assoc = {
     nat_key    = "nat1"
   }
 }
+
+nic = {
+  "nic1" = {
+    name                       = "nic-fe-01"
+    rg_key                     = "rg2"
+    subnet_key                 = "subnet2"
+    private_ip_address_allocation = "Dynamic"
+  }
+  "nic2" = {
+    name                       = "nic-fe-02"
+    rg_key                     = "rg2"
+    subnet_key                 = "subnet2"
+    private_ip_address_allocation = "Dynamic"
+  }
+  "nic3" = {
+    name                       = "nic-be-01"
+    rg_key                     = "rg2"
+    subnet_key                 = "subnet3"
+    private_ip_address_allocation = "Dynamic"
+  }
+    "nic4" = {
+    name                       = "nic-be-02"
+    rg_key                     = "rg2"
+    subnet_key                 = "subnet3"
+    private_ip_address_allocation = "Dynamic"
+  }
+}
+
+vm = {
+  frontend01 = {
+    name            = "vm-fe-01"
+    rg_key          = "rg2"
+    nic_key         = "nic1"
+    size            = "Standard_B2s"
+    admin_username  = "azureuser"
+    public_key_path = "~/.ssh/id_rsa.pub"
+  } 
+   frontend02 = {
+    name            = "vm-fe-02"
+    rg_key          = "rg2"
+    nic_key         = "nic2"
+    size            = "Standard_B2s"
+    admin_username  = "azureuser"
+    public_key_path = "~/.ssh/id_rsa.pub"
+  } 
+   backend01 = {
+    name            = "vm-be-01"
+    rg_key          = "rg2"
+    nic_key         = "nic3"
+    size            = "Standard_B2s"
+    admin_username  = "azureuser"
+    public_key_path = "~/.ssh/id_rsa.pub"
+  } 
+   backend02 = {
+    name            = "vm-be-02"
+    rg_key          = "rg2"
+    nic_key         = "nic4"
+    size            = "Standard_B2s"
+    admin_username  = "azureuser"
+    public_key_path = "~/.ssh/id_rsa.pub"
+  }
+}
