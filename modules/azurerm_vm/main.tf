@@ -1,5 +1,5 @@
 resource "azurerm_linux_virtual_machine" "vm" {
-    for_each = var.vm
+  for_each            = var.vm
   name                = each.value.name
   resource_group_name = var.rg_name[each.value.rg_key]
   location            = var.rg_location[each.value.rg_key]

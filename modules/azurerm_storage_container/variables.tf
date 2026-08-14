@@ -7,4 +7,4 @@ variable "storage_container" {
 
 variable "storage_id" {
   type = map(string)
-} 
+}

@@ -1,10 +1,10 @@
 variable "vm" {
   type = map(object({
-    name = string
-    rg_key = string
-    nic_key = string
-    size = string
-    admin_username = string
+    name            = string
+    rg_key          = string
+    nic_key         = string
+    size            = string
+    admin_username  = string
     public_key_path = string
   }))
 }

@@ -21,4 +21,4 @@ variable "rg_location" {
 
 variable "common_tags" {
   type = map(string)
-} 
+}

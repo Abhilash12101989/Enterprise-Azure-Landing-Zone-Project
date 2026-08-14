@@ -1,6 +1,6 @@
 variable "subnet_nat_assoc" {
   type = map(object({
-    subnet_key = string    
+    subnet_key = string
     nat_key    = string
   }))
 }

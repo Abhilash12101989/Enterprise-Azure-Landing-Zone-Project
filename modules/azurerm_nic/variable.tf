@@ -1,8 +1,8 @@
 variable "nic" {
   type = map(object({
-    name                       = string
-    rg_key                     = string
-    subnet_key                 = string
+    name                          = string
+    rg_key                        = string
+    subnet_key                    = string
     private_ip_address_allocation = string
   }))
 }
